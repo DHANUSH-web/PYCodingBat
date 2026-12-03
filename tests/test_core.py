@@ -48,6 +48,7 @@ from lib.core import (
     shift_left,
     pre4,
     post4,
+    zero_front,
 )
 
 
@@ -300,3 +301,8 @@ class TestCore(unittest.TestCase):
         self.assertEqual(not_alone([1, 2, 3], 2), [1, 3, 3])
         self.assertEqual(not_alone([1, 2, 3, 2, 5, 2], 2), [1, 3, 3, 5, 5, 2])
         self.assertEqual(not_alone([3, 4], 3), [3, 4])
+
+    def test_zero_front(self):
+        self.assertEqual(zero_front([1, 0, 0, 1]), [0, 0, 1, 1])
+        self.assertEqual(zero_front([0, 1, 1, 0, 1]), [0, 0, 1, 1, 1])
+        self.assertEqual(zero_front([1, 0]), [0, 1])

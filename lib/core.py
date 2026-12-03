@@ -443,3 +443,14 @@ def not_alone(nums: list[int], val: int) -> list[int]:
             nums[i] = max(nums[i-1], nums[i+1])
 
     return nums
+
+
+def zero_front(nums: list[int]) -> list[int]:
+    idx: int = 0
+
+    for i in range(len(nums)):
+        if nums[i] == 0:
+            nums[i], nums[idx] = nums[idx], 0
+            idx += 1
+
+    return nums
