@@ -454,3 +454,17 @@ def zero_front(nums: list[int]) -> list[int]:
             idx += 1
 
     return nums
+
+
+def without_ten(nums: list[int]) -> list[int]:
+    n: int = 0
+
+    for i in range(len(nums)):
+        if nums[i] != 10:
+            nums[n] = nums[i]
+            n += 1
+
+        if i >= n:
+            nums[i] = 0
+
+    return nums

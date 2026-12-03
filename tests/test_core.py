@@ -49,6 +49,7 @@ from lib.core import (
     pre4,
     post4,
     zero_front,
+    without_ten,
 )
 
 
@@ -306,3 +307,8 @@ class TestCore(unittest.TestCase):
         self.assertEqual(zero_front([1, 0, 0, 1]), [0, 0, 1, 1])
         self.assertEqual(zero_front([0, 1, 1, 0, 1]), [0, 0, 1, 1, 1])
         self.assertEqual(zero_front([1, 0]), [0, 1])
+
+    def test_without_ten(self):
+        self.assertEqual(without_ten([1, 10, 10, 2]), [1, 2, 0, 0])
+        self.assertEqual(without_ten([10, 2, 10]), [2, 0, 0])
+        self.assertEqual(without_ten([1, 99, 10]), [1, 99, 0])
